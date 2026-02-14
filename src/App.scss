@@ -1,0 +1,443 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+
+
+@mixin size($w: 100%, $h: 100%) {
+  width: $w;
+  height: $h;
+}
+
+@mixin radius($b) {
+  border-radius: $b;
+  -webkit-border-radius: $b;
+}
+
+@mixin border($a) {
+  border: $a solid $border;
+}
+
+$border: #0B303D;
+$shelf: #C4AA82;
+body {
+  @include size(100vh, 100vw);
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  height: 100vh;
+  width: 100vw;
+  background: #C6DABF;
+  position: fixed;
+}
+
+.container,
+.shelf,
+.book,
+.cup,
+.computer,
+.desk,
+.plant,
+.vase,
+.ground,
+.trash,
+.shine,
+.frames {
+  position: absolute;
+}
+
+.desk-container {
+  margin: auto;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 300px;
+  height: 200px;
+}
+
+.shelf {
+  width: 150px;
+  height: 8px;
+  left: 200px;
+  background: $shelf;
+  @include border(3px);
+  @include radius(100px);
+  .cup {
+    width: 20px;
+    height: 30px;
+    @include border(3px);
+    top: -36px;
+    left: 36px;
+    background: #FFF;
+    box-shadow: inset -3px 0 0 rgba(#666666, 0.3);
+    &:before,
+    &:after {
+      position: absolute;
+      content: '';
+    }
+    &:before {
+      width: 9px;
+      height: 10px;
+      @include border(3px);
+      top: 4px;
+      left: -12px;
+      @include radius(5px);
+      border-right: none;
+    }
+  }
+  .book {
+    div {
+      position: absolute;
+      @include border(3px);
+      width: 10px;
+      height: 50px;
+      background: #FFF;
+      top: -56px;
+      border-bottom: none;
+      left: 80px;
+    }
+    div:nth-child(1) {
+      left: 84px;
+      box-shadow: inset 0 13px 0 #FFF, inset 0 20px 0 #79ADDC, inset 0 36px 0 #FFF, inset 0 43px 0 #79ADDC;
+    }
+    div:nth-child(2) {
+      top: -66px;
+      width: 15px;
+      height: 60px;
+      left: 97px;
+      box-shadow: inset 0 13px 0 #FFF, inset 0 20px 0 #EF767A, inset 0 36px 0 #FFF, inset 0 43px 0 #EF767A;
+    }
+    div:nth-child(3) {
+      width: 10px;
+      height: 50px;
+      left: 115px;
+      box-shadow: inset 5px 0 0 rgba(#666666, 0.3);
+    }
+  }
+}
+
+.frames {
+  top: -40px;
+  left: 30px;
+  div {
+    display: inline-block;
+    width: 20px;
+    height: 23px;
+    background: #FFF;
+    @include border(2px);
+  }
+  div:nth-child(1) {
+    box-shadow: inset -2px 0 0 #FFF, inset 2px 0 0 #FFF, inset 0 2px 0 #FFF, inset 0 15px 0 #B8B3E9;
+  }
+  div:nth-child(2) {
+    box-shadow: inset -2px 0 0 #FFF, inset 2px 0 0 #FFF, inset 0 2px 0 #FFF, inset 0 15px 0 #D999B9;
+  }
+  div:nth-child(3) {
+    box-shadow: inset -2px 0 0 #FFF, inset 2px 0 0 #FFF, inset 0 2px 0 #FFF, inset 0 15px 0 #88D498;
+  }
+  div:nth-child(4) {
+    box-shadow: inset -2px 0 0 #FFF, inset 2px 0 0 #FFF, inset 0 2px 0 #FFF, inset 0 15px 0 #F78154;
+  }
+}
+
+.computer {
+  width: 140px;
+  height: 80px;
+  top: 4px;
+  left: 25px;
+  background: #FFF;
+  @include border(3px);
+  @include radius(5px);
+  &:before,
+  &:after {
+    position: absolute;
+    content: '';
+  }
+  &:before {
+    top: 8px;
+    left: 8px;
+    width: 120px;
+    height: 60px;
+    background: #C5DFEA;
+    @include border(2px);
+    @include radius(2px);
+  }
+  .stand {
+    position: absolute;
+    width: 24px;
+    height: 7px;
+    @include border(3px);
+    top: 83px;
+    left: 60px;
+    border-top: none;
+    border-bottom: none;
+    background: #FFF;
+    &:before {
+      position: absolute;
+      content: '';
+      width: 40px;
+      height: 7px;
+      @include border(3px);
+      @include radius(10px);
+      border-bottom: none;
+      top: 7px;
+      left: -11px;
+      background: #FFF;
+    }
+  }
+}
+
+.shine {
+  top: 18px;
+  left: 33px;
+  border-top: 60px solid #FFF;
+  border-left: 125px solid transparent;
+  opacity: 0.3;
+}
+
+.desk {
+  width: 340px;
+  height: 15px;
+  @include border(3px);
+  @include radius(10px);
+  top: 105px;
+  left: -15px;
+  background: $shelf;
+  box-shadow: inset 0 -5px 0 rgba(#666666, 0.3);
+  &:before,
+  &:after {
+    position: absolute;
+    content: '';
+    background: $shelf;
+  }
+  &:before {
+    top: 18px;
+    left: 17px;
+    width: 10px;
+    height: 150px;
+    @include border(3px);
+    border-top: none;
+  }
+  &:after {
+    width: 100px;
+    height: 150px;
+    top: 18px;
+    left: 210px;
+    @include border(3px);
+    border-top: none;
+  }
+  div {
+    z-index: 99;
+    position: absolute;
+    background: $shelf;
+  }
+  div {
+    top: 20px;
+    left: 213px;
+    width: 100px;
+    height: 35px;
+    border-bottom: 3px solid $border;
+    background-image: radial-gradient(circle, #FFF 5%, $border 10%, $shelf 5%);
+  }
+  div:nth-child(2) {
+    top: 65px;
+  }
+  div:nth-child(3) {
+    top: 105px;
+    border: none;
+  }
+}
+
+.plant {
+  top: 150px;
+  left: -70px;
+  width: 10px;
+  height: 80px;
+  @include radius(100%);
+  @include border(3px);
+  background: #77B28C;
+  &:before {
+    position: absolute;
+    content: '';
+    top: 30px;
+    left: -15px;
+    width: 10px;
+    height: 50px;
+    @include radius(100%);
+    @include border(3px);
+    background: #77B28C;
+    transform: rotate(-10deg);
+  }
+}
+
+.vase {
+  width: 50px;
+  height: 17px;
+  top: 220px;
+  left: -94px;
+  @include border(3px);
+  background: #FFF;
+  &:before {
+    position: absolute;
+    content: '';
+    width: 35px;
+    height: 35px;
+    @include border(3px);
+    border-radius: 0 0 8px 8px;
+    top: 20px;
+    left: 5px;
+    border-top: none;
+    border-bottom: none;
+    background: #FFF;
+  }
+}
+
+.ground {
+  top: 276px;
+  left: -160px;
+  width: 600px;
+  height: 3px;
+  background: $border;
+}
+
+.trash {
+  width: 78px;
+  height: 10px;
+  background: #FFF;
+  left: 350px;
+  top: 190px;
+  @include border(3px);
+  @include radius(3px);
+  &:before,
+  &:after {
+    position: absolute;
+    content: '';
+  }
+  &:before {
+    top: 13px;
+    left: 3.5px;
+    width: 65px;
+    height: 70px;
+    background: #FFF;
+    @include border(3px);
+    border-top: none;
+  }
+}
+
+
+
+.bm-pl {
+  /* position: relative; */
+  width: 12em;
+  height: 12em;
+}
+.bm-pl__blob {
+  animation: moveR 8s linear infinite;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9em;
+  height: 9em;
+}
+
+.bm-pl__blob--r {
+  background: hsl(3,90%,55%);
+}
+.bm-pl__blob--g {
+  animation-name: moveG;
+  background: hsl(113,90%,55%);
+}
+.bm-pl__blob--b {
+  animation-name: moveB;
+  background: hsl(223,90%,55%);
+}
+
+
+@keyframes moveR {
+  from, to {
+    border-radius: 54% 79% 75% 58% / 70% 66% 71% 47%;
+    transform: translate(0,0) rotate(-35deg) scale(0.875,1);
+  }
+  33% {
+    border-radius: 79% 43% 56% 67% / 58% 64% 61% 60%;
+    transform: translate(2.75em,0) rotate(0) scale(0.75,0.875);
+  }
+  67% {
+    border-radius: 55% 77% 56% 67% / 58% 64% 61% 60%;
+    transform: translate(1.25em,-0.5em) rotate(0) scale(1.125,0.875);
+  }
+}
+@keyframes moveG {
+  from, to {
+    border-radius: 60% 59% 51% 58% / 69% 64% 52% 55%;
+    transform: translate(2.25em,1em) rotate(45deg) scale(1.125,0.875);
+  }
+  33% {
+    border-radius: 51% 95% 72% 59% / 75% 98% 54% 75%;
+    transform: translate(0,0.5em) rotate(0) scale(1,1);
+  }
+  67% {
+    border-radius: 74% 85% 63% 87% / 81% 100% 62% 82%;
+    transform: translate(1em,2em) rotate(0) scale(0.75,0.875);
+  }
+}
+@keyframes moveB {
+  from, to {
+    border-radius: 52% 59% 50% 58% / 56% 80% 40% 59%;
+    transform: translate(1.75em,3em) rotate(0) scale(1,1);
+  }
+  25% {
+    border-radius: 71% 58% 100% 43% / 68% 53% 85% 68%;
+    transform: translate(-0.75em,3em) rotate(10deg) scale(0.75,1);
+  }
+  50% {
+    border-radius: 99% 62% 87% 69% / 93% 92% 79% 75%;
+    transform: translate(2em,2em) rotate(0) scale(0.7,0.7);
+  }
+  75% {
+    border-radius: 78% 98% 100% 73% / 75% 76% 100% 91%;
+    transform: translate(3.5em,2em) rotate(0) scale(0.875,0.875);
+  }
+}
